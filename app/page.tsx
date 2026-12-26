@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type MouseEvent, useEffect } from "react";
 import { projects } from "./data/projects";
-import { toolGroups, toolProducts, toolStats } from "./data/tools";
+import { toolCount, toolHighlights, toolLinks } from "./data/tools";
 import Reveal from "./components/Reveal";
 import SiteHeader from "./components/SiteHeader";
 import { useStoredLanguage, useStoredTheme } from "./lib/preferences";
@@ -44,8 +44,11 @@ type ContentItem = {
     label: string;
     title: string;
     subtitle: string;
-    groupsTitle: string;
-    productsTitle: string;
+    headline: string;
+    facts: string;
+    openButton: string;
+    startButton: string;
+    imageAlt: string;
   };
   contact: {
     label: string;
@@ -151,7 +154,7 @@ const content: ContentSchema = {
     impact: [
       { value: "3", label: "Revit modelers led" },
       { value: "175,000 m²", label: "Largest project delivered" },
-      { value: "40+", label: "In-house Revit commands" },
+      { value: `${toolCount}`, label: "In-house Revit and AutoCAD commands" },
       { value: "7", label: "Projects worked on" },
     ],
     toolsSection: {
@@ -159,8 +162,13 @@ const content: ContentSchema = {
       title: "In-house Revit Tools",
       subtitle:
         "I build my own Revit add-ins (C#, Revit API) to remove repetitive work and enforce BIM standards, connected with Excel and CAD.",
-      groupsTitle: "TNH Tool – 40+ commands",
-      productsTitle: "Related tools",
+      headline: `${toolCount} commands, free to use`,
+      facts:
+        "TNH Tool runs in Revit 2024 to 2027 and AutoCAD. I have used it on 6 projects.",
+      openButton: "Open the TNH Tool site",
+      startButton: "Get started",
+      imageAlt:
+        "Simulated concrete frame with named columns and dimensioned grids",
     },
     contact: {
       label: "Contact",
@@ -216,7 +224,7 @@ const content: ContentSchema = {
     impact: [
       { value: "3", label: "Thành viên Revit dẫn dắt" },
       { value: "175.000 m²", label: "Quy mô dự án lớn nhất" },
-      { value: "40+", label: "Lệnh Revit tự phát triển" },
+      { value: `${toolCount}`, label: "Lệnh Revit và AutoCAD tự phát triển" },
       { value: "7", label: "Dự án đã tham gia" },
     ],
     toolsSection: {
@@ -224,8 +232,12 @@ const content: ContentSchema = {
       title: "Công cụ Revit tự phát triển",
       subtitle:
         "Tôi tự lập trình các add-in Revit (C#, Revit API) để loại bỏ công việc lặp lại và đảm bảo tiêu chuẩn BIM, kết nối với Excel và CAD.",
-      groupsTitle: "TNH Tool – hơn 40 lệnh",
-      productsTitle: "Công cụ liên quan",
+      headline: `${toolCount} lệnh, dùng miễn phí`,
+      facts:
+        "TNH Tool chạy trong Revit 2024 đến 2027 và AutoCAD. Tôi đã áp dụng trên 6 dự án.",
+      openButton: "Mở trang TNH Tool",
+      startButton: "Bắt đầu từng bước",
+      imageAlt: "Khung bê tông mô phỏng, cột đã có tên và lưới trục đã dim",
     },
     contact: {
       label: "Liên hệ",
@@ -536,55 +548,61 @@ export default function Home() {
             {t.toolsSection.subtitle}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            {toolStats.map((stat) => (
-              <span
-                key={stat.value + stat.label.ENG}
-                className={`rounded-full border px-4 py-2 text-sm ${themeClasses.skillTag}`}
-              >
-                <span className="font-bold">{stat.value}</span> {stat.label[language]}
-              </span>
-            ))}
+          {/* Ảnh chụp từ web TNH Tool, nền xám sáng nên chữ luôn tối ở cả hai nền. */}
+          <div className="relative mt-8 overflow-hidden rounded-4xl bg-[#c9c6c7] text-zinc-950 lg:aspect-[9/5]">
+            <Image
+              src="/tnh-tool.webp"
+              alt={t.toolsSection.imageAlt}
+              width={1440}
+              height={800}
+              sizes="(min-width: 1152px) 1104px, 100vw"
+              className="hidden lg:absolute lg:inset-0 lg:block lg:h-full lg:w-full lg:object-cover lg:object-right"
+            />
+            <div className="relative p-7 sm:p-10 lg:flex lg:h-full lg:max-w-[46%] lg:flex-col lg:justify-center">
+              <h4 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                {t.toolsSection.headline}
+              </h4>
+              <p className="mt-4 leading-7 text-zinc-800">{t.toolsSection.facts}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a
+                  href={toolLinks.home[language]}
+                  className="rounded-full bg-[#ff7a00] px-6 py-3 font-semibold transition hover:bg-[#ff8f29]"
+                >
+                  {t.toolsSection.openButton}
+                </a>
+                <a
+                  href={toolLinks.start[language]}
+                  className="font-semibold !underline underline-offset-4 hover:decoration-2"
+                >
+                  {t.toolsSection.startButton}
+                </a>
+              </div>
+            </div>
+            <Image
+              src="/tnh-tool.webp"
+              alt=""
+              width={1440}
+              height={800}
+              sizes="200vw"
+              className="aspect-[4/3] w-full object-cover object-[92%_50%] lg:hidden"
+            />
           </div>
 
-          <h4 className="mt-10 text-sm font-bold uppercase tracking-[0.08em]">
-            {t.toolsSection.groupsTitle}
-          </h4>
-          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {toolGroups.map((group) => (
-              <div
-                key={group.title.ENG}
-                className={`rounded-3xl border p-5 ${themeClasses.linkCard}`}
-              >
-                <p className="font-semibold">{group.title[language]}</p>
-                <p className={`mt-2 text-sm leading-6 ${themeClasses.bodyText}`}>
-                  {group.description[language]}
+          <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            {toolHighlights.map((item) => (
+              <li key={item.title.ENG}>
+                <a
+                  href={item.href[language]}
+                  className="font-semibold !underline decoration-zinc-500 underline-offset-4 hover:decoration-current"
+                >
+                  {item.title[language]}
+                </a>
+                <p className={`mt-2 text-sm leading-6 ${themeClasses.softText}`}>
+                  {item.description[language]}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
-
-          <h4 className="mt-10 text-sm font-bold uppercase tracking-[0.08em]">
-            {t.toolsSection.productsTitle}
-          </h4>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {toolProducts.map((product) => (
-              <div
-                key={product.name}
-                className={`rounded-3xl border p-5 ${themeClasses.linkCard}`}
-              >
-                <p className="font-bold">
-                  {product.name}
-                  <span className={`ml-2 text-sm font-normal ${themeClasses.subtleText}`}>
-                    {product.tagline[language]}
-                  </span>
-                </p>
-                <p className={`mt-2 text-sm leading-6 ${themeClasses.bodyText}`}>
-                  {product.description[language]}
-                </p>
-              </div>
-            ))}
-          </div>
+          </ul>
         </div>
       </Reveal>
 

@@ -1,88 +1,56 @@
 import type { LocalizedText } from "./projects";
+// File này do "python build.py --portfolio" trong thư mục TNH Website ghi ra, không sửa tay.
+import tnhTool from "./tnh-tool.json";
 
-export type ToolGroup = {
+export const toolCount = tnhTool.all;
+
+export const toolLinks: Record<"home" | "start", LocalizedText> = {
+  home: { ENG: `${tnhTool.url}/en/`, VIE: `${tnhTool.url}/` },
+  start: {
+    ENG: `${tnhTool.url}/en/get-started/`,
+    VIE: `${tnhTool.url}/huong-dan/bat-dau/`,
+  },
+};
+
+export type ToolHighlight = {
   title: LocalizedText;
   description: LocalizedText;
+  href: LocalizedText;
 };
 
-export type ToolProduct = {
-  name: string;
-  tagline: LocalizedText;
-  description: LocalizedText;
-};
+const commandsENG = `${tnhTool.url}/en/#commands`;
 
-export const toolStats = [
-  { value: "40+", label: { ENG: "Revit commands", VIE: "Lệnh Revit" } },
-  { value: "2024+", label: { ENG: "Revit versions", VIE: "Phiên bản Revit" } },
-  { value: "6", label: { ENG: "Projects used on", VIE: "Dự án đã áp dụng" } },
-] as const;
-
-export const toolGroups: ToolGroup[] = [
+export const toolHighlights: ToolHighlight[] = [
   {
-    title: { ENG: "Auto Dimensioning", VIE: "Dim tự động" },
+    title: { ENG: "Model from CAD", VIE: "Dựng hình từ CAD" },
     description: {
-      ENG: "Dimension columns, walls, foundations and piles to the grid system, and grid strings including skewed grids.",
-      VIE: "Tự động dim cột, vách, móng, cọc theo hệ Grid và dim chuỗi lưới trục, kể cả trục nghiêng.",
+      ENG: "Piles, columns, walls and floor openings, placed from a linked drawing.",
+      VIE: "Cọc, cột, vách và lỗ mở sàn, đặt theo bản CAD đã link.",
     },
+    href: { ENG: commandsENG, VIE: `${tnhTool.url}/huong-dan/tao-cot-vach-tu-cad/` },
   },
   {
-    title: { ENG: "Naming & Element Control", VIE: "Đặt tên & quản lý cấu kiện" },
+    title: { ENG: "Dimension and name", VIE: "Dim và đặt tên" },
     description: {
-      ENG: "Rule-based naming for beams, columns, walls, foundations and piles; split beams and columns by level; batch find & replace with preview and undo.",
-      VIE: "Đặt tên dầm, cột, vách, móng, cọc theo quy tắc; cắt dầm, cột/vách theo Level; tìm và thay thế hàng loạt có preview và Undo.",
+      ENG: "Grid, column and foundation dimensions, and names that follow the grid order.",
+      VIE: "Dim lưới trục, cột, móng và đặt tên cấu kiện theo thứ tự trục.",
     },
+    href: { ENG: commandsENG, VIE: `${tnhTool.url}/huong-dan/dim-luoi-truc/` },
   },
   {
-    title: { ENG: "CAD-to-BIM", VIE: "Từ CAD sang BIM" },
+    title: { ENG: "Issue documents", VIE: "Ra hồ sơ" },
     description: {
-      ENG: "Create piles, columns and walls from CAD links, and update slab openings from the coordinated CAD file.",
-      VIE: "Tạo cọc, cột, vách từ CAD Link và cập nhật lỗ mở sàn từ file CAD phối hợp.",
+      ENG: "Create and number sheets, build print sets, and exchange schedules with Excel.",
+      VIE: "Tạo và đánh số sheet, lập bộ in, trao đổi bảng thống kê với Excel.",
     },
+    href: { ENG: commandsENG, VIE: `${tnhTool.url}/huong-dan/tao-sheet/` },
   },
   {
-    title: { ENG: "Sheets & Documentation", VIE: "Hồ sơ & Sheet" },
+    title: { ENG: "Check and connect", VIE: "Kiểm tra và kết nối" },
     description: {
-      ENG: "Batch create, number, duplicate and print sheets; two-way schedule sync between Revit and Excel.",
-      VIE: "Tạo, đánh số, nhân bản và in sheet hàng loạt; đồng bộ Schedule hai chiều giữa Revit và Excel.",
+      ENG: "Compare the model with grids, CAD and ETABS, or work with it through an AI assistant.",
+      VIE: "So mô hình với lưới trục, CAD, ETABS, hoặc giao việc qua trợ lý AI.",
     },
-  },
-  {
-    title: { ENG: "QA/QC & Clash", VIE: "QA/QC & Va chạm" },
-    description: {
-      ENG: "Detect unjoined intersecting elements, batch join/unjoin, check element offset against the grid, and align pile tops and column offsets to the slab above.",
-      VIE: "Phát hiện cấu kiện giao nhau chưa Join, Join/Unjoin hàng loạt, kiểm tra độ lệch so với Grid và cân cốt cọc, cột/vách theo đài và sàn.",
-    },
-  },
-  {
-    title: { ENG: "Coordinates & Formwork", VIE: "Tọa độ & Cốp pha" },
-    description: {
-      ENG: "Write pile X/Y coordinates to shared parameters, draw site boundaries from VN2000 coordinates, and model lean concrete and formwork.",
-      VIE: "Ghi tọa độ X/Y cọc vào shared parameter, vẽ ranh đất từ tọa độ VN2000, tạo bê tông lót và cốp pha.",
-    },
-  },
-];
-
-export const toolProducts: ToolProduct[] = [
-  {
-    name: "TNH Rebar",
-    tagline: {
-      ENG: "Beam reinforcement from Excel",
-      VIE: "Thép dầm điều khiển từ Excel",
-    },
-    description: {
-      ENG: "Scan beams in Revit, review and edit the reinforcement in Excel, then draw the bars back into the model.",
-      VIE: "Quét dầm trong Revit, rà soát và chỉnh thép trên Excel rồi vẽ ngược lại vào mô hình.",
-    },
-  },
-  {
-    name: "TNH MCP",
-    tagline: {
-      ENG: "Revit connected to AI assistants",
-      VIE: "Kết nối Revit với trợ lý AI",
-    },
-    description: {
-      ENG: "Lets AI assistants query and operate the active Revit project through a controlled tool set; every write needs a preview and explicit confirmation.",
-      VIE: "Cho phép trợ lý AI truy vấn và thao tác dự án Revit đang mở qua bộ công cụ được kiểm soát; mọi lệnh ghi đều phải xem trước và xác nhận.",
-    },
+    href: { ENG: `${tnhTool.url}/en/#ai`, VIE: `${tnhTool.url}/huong-dan/kiem-tra-mo-hinh/` },
   },
 ];
